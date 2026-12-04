@@ -5,7 +5,7 @@ const navigation = [
   ['top', 'Home'], ['work', 'Projects'], ['about', 'About'],
   ['skills', 'Skills'], ['contact', 'Contact'],
 ];
-const filters = ['All', 'Websites', 'Dashboards', 'Automation', 'Games'];
+const filters = ['All', 'Websites', 'Dashboards', 'Automation', 'Games', 'Open source'];
 const featured = projects.filter(project => project.study);
 const asset = name => import.meta.env.BASE_URL + 'projects/' + name + (name.includes('.') ? '' : '.webp');
 
@@ -110,6 +110,7 @@ function ProjectLinks({ project }) {
     {project.demo && <ExternalLink href={project.demo} label={'Live demo: ' + project.title}>Live demo</ExternalLink>}
     {project.download && <ExternalLink href={project.download} label={'Download Windows game: ' + project.title}>Download for Windows</ExternalLink>}
     <ExternalLink href={project.code} label={'Source code: ' + project.title}>Source code</ExternalLink>
+    {project.pullRequest && <ExternalLink href={project.pullRequest} label={'Merged pull request: ' + project.title}>Merged PR</ExternalLink>}
   </div>;
 }
 
@@ -198,6 +199,7 @@ function About() {
         <p>I'm Givi, a freelance developer based in Georgia. I build sites for small businesses and browser-based tools for tasks like preparing invoices or organizing inventory.</p>
         <p>I like projects with a clear scope and a useful outcome. I test the workflows people rely on and write down how to run and maintain what I build.</p>
         <p>I also directed and play-tested <a href="https://github.com/givi588/pandora-the-forbidden-gift">Pandora: The Forbidden Gift</a>, an original Godot 3D puzzle developed with Codex-assisted implementation and Blender models.</p>
+        <p>My open-source contributions include API documentation and tests for Disciplr, a Stellar testnet guide for Educhain Academy, and a Python documentation-checking fix for Klicky. Each contribution links to its merged pull request.</p>
       </div>
       <div id="services" className="services">{services.map(service => <article key={service.title}><h3>{service.title}</h3><p>{service.description}</p></article>)}</div>
     </section>
