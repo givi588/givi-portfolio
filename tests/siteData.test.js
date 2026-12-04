@@ -5,8 +5,8 @@ import { projects, services, links } from '../src/siteData.js';
 
 const https = value => new URL(value).protocol === 'https:';
 
-test('the catalog retains eight unique projects and four case studies', () => {
-  assert.equal(projects.length, 8);
+test('the catalog retains eleven unique projects and four case studies', () => {
+  assert.equal(projects.length, 11);
   assert.equal(new Set(projects.map(project => project.id)).size, projects.length);
   assert.deepEqual(projects.filter(project => project.study).map(project => project.id),
     ['mira-flowers', 'pandora-the-forbidden-gift', 'invoice-quote-studio', 'category-dashboard']);
@@ -17,8 +17,9 @@ test('project and contact destinations are HTTPS', () => {
     assert.ok(https(project.code));
     assert.ok(project.demo === null || https(project.demo));
     assert.ok(!project.download || https(project.download));
+    assert.ok(!project.pullRequest || https(project.pullRequest));
     assert.ok(project.title && project.summary && project.stack.length >= 2);
-    assert.ok(['Websites', 'Dashboards', 'Automation', 'Games'].includes(project.category));
+    assert.ok(['Websites', 'Dashboards', 'Automation', 'Games', 'Open source'].includes(project.category));
   }
   assert.deepEqual(links, {
     github: 'https://github.com/givi588',
@@ -47,6 +48,17 @@ test('the two Python command-line projects are source-only', () => {
   const automation = projects.filter(project => project.category === 'Automation');
   assert.equal(automation.length, 2);
   assert.ok(automation.every(project => project.demo === null && project.stack.includes('Python')));
+});
+
+test('merged open-source contributions link to their upstream pull requests', () => {
+  const contributions = projects.filter(project => project.category === 'Open source');
+  assert.equal(contributions.length, 3);
+  assert.deepEqual(contributions.map(project => project.pullRequest), [
+    'https://github.com/Disciplr-Org/Disciplr-backend/pull/1880',
+    'https://github.com/Primex-tech-labs/Educhain-Academy/pull/22',
+    'https://github.com/Muneer320/klicky/pull/282',
+  ]);
+  assert.ok(contributions.every(project => project.demo === null));
 });
 
 test('services have unique titles and descriptions', () => {

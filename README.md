@@ -1,6 +1,6 @@
 # Givi's developer portfolio
 
-A React and Vite portfolio for my freelance work in frontend development, Python automation, and an original Godot game project. Featured work includes Mira Flowers, Pandora: The Forbidden Gift, Invoice & Quote Studio, and Category Dashboard, alongside four other projects.
+A React and Vite portfolio of my frontend and Python projects, an original Godot game, and three merged open-source contributions. It includes case studies for Mira Flowers, Pandora: The Forbidden Gift, Invoice & Quote Studio, and Category Dashboard.
 
 [Live portfolio](https://givi588.github.io/givi-portfolio/)
 

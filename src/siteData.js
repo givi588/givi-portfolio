@@ -34,7 +34,7 @@ export const projects = [
       features: [
         "First-person temple puzzle",
         "Original 3D assets",
-        "Windows v1.0.0 release"
+        "Windows v1.0.1 release"
       ]
     },
     title: 'Pandora: The Forbidden Gift',
@@ -43,7 +43,7 @@ export const projects = [
     summary: "A first-person Godot puzzle set in a Greek-inspired temple. Open Pandora's box, stop the tremors, and find a safe path to the exit.",
     stack: ['Godot', 'GDScript', 'Blender', 'Python'],
     demo: null,
-    download: 'https://github.com/givi588/pandora-the-forbidden-gift/releases/download/v1.0.0/Pandora-The-Forbidden-Gift-v1.0.0-Windows.zip',
+    download: 'https://github.com/givi588/pandora-the-forbidden-gift/releases/download/v1.0.0/Pandora-The-Forbidden-Gift-v1.0.1-Windows.zip',
     code: 'https://github.com/givi588/pandora-the-forbidden-gift',
   },
   {
@@ -135,6 +135,40 @@ export const projects = [
     demo: null,
     code: 'https://github.com/givi588/python-sales-calculator',
 
+  },
+
+  {
+    id: 'disciplr-openapi',
+    title: 'Disciplr Backend — OpenAPI contribution',
+    category: 'Open source',
+    label: 'Merged contribution · API documentation',
+    summary: 'Documented API key management and the OAuth client-credentials exchange in the generated OpenAPI spec, with tests for the spec additions.',
+    stack: ['TypeScript', 'OpenAPI', 'API documentation', 'Tests'],
+    demo: null,
+    code: 'https://github.com/Disciplr-Org/Disciplr-backend',
+    pullRequest: 'https://github.com/Disciplr-Org/Disciplr-backend/pull/1880',
+  },
+  {
+    id: 'educhain-testnet-guide',
+    title: 'Educhain Academy — Stellar testnet guide',
+    category: 'Open source',
+    label: 'Merged contribution · Developer guide',
+    summary: 'Added a testnet walkthrough covering issuer registration, credential anchoring and verification, and revocation, with runnable CLI examples.',
+    stack: ['Stellar CLI', 'Markdown', 'Technical documentation'],
+    demo: null,
+    code: 'https://github.com/Primex-tech-labs/Educhain-Academy',
+    pullRequest: 'https://github.com/Primex-tech-labs/Educhain-Academy/pull/22',
+  },
+  {
+    id: 'klicky-venv-validation',
+    title: 'Klicky — documentation validation fix',
+    category: 'Open source',
+    label: 'Merged contribution · Python',
+    summary: 'Updated documentation checks to skip only the repository-root .venv, with regression coverage for nested environments and guidance for local tooling.',
+    stack: ['Python', 'GitHub Actions', 'Regression tests'],
+    demo: null,
+    code: 'https://github.com/Muneer320/klicky',
+    pullRequest: 'https://github.com/Muneer320/klicky/pull/282',
   },
 ];
 
