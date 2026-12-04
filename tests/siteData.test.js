@@ -33,7 +33,7 @@ test('featured projects point to their verified deployments and have local scree
   for (const project of projects.filter(project => project.study)) {
     if (project.id === 'pandora-the-forbidden-gift') {
       assert.equal(project.demo, null);
-      assert.equal(project.download, 'https://github.com/givi588/pandora-the-forbidden-gift/releases/download/v1.0.0/Pandora-The-Forbidden-Gift-v1.0.1-Windows.zip');
+      assert.equal(project.download, 'https://github.com/givi588/pandora-the-forbidden-gift/releases/download/v1.0.1/Pandora-The-Forbidden-Gift-v1.0.1-Windows.zip');
     } else {
       assert.equal(project.demo, 'https://givi588.github.io/' + project.id + '/');
     }
