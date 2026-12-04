@@ -43,7 +43,7 @@ export const projects = [
     summary: "A first-person Godot puzzle set in a Greek-inspired temple. Open Pandora's box, stop the tremors, and find a safe path to the exit.",
     stack: ['Godot', 'GDScript', 'Blender', 'Python'],
     demo: null,
-    download: 'https://github.com/givi588/pandora-the-forbidden-gift/releases/download/v1.0.0/Pandora-The-Forbidden-Gift-v1.0.1-Windows.zip',
+    download: 'https://github.com/givi588/pandora-the-forbidden-gift/releases/download/v1.0.1/Pandora-The-Forbidden-Gift-v1.0.1-Windows.zip',
     code: 'https://github.com/givi588/pandora-the-forbidden-gift',
   },
   {
