@@ -5,21 +5,21 @@ import { projects, services, links } from '../src/siteData.js';
 
 const https = value => new URL(value).protocol === 'https:';
 
-test('the catalog retains eleven unique projects and four case studies', () => {
-  assert.equal(projects.length, 11);
+test('the catalog retains twelve unique projects and five case studies', () => {
+  assert.equal(projects.length, 12);
   assert.equal(new Set(projects.map(project => project.id)).size, projects.length);
   assert.deepEqual(projects.filter(project => project.study).map(project => project.id),
-    ['mira-flowers', 'pandora-the-forbidden-gift', 'invoice-quote-studio', 'category-dashboard']);
+    ['mira-flowers', 'pandora-the-forbidden-gift', 'invoice-quote-studio', 'category-dashboard', 'milo']);
 });
 
 test('project and contact destinations are HTTPS', () => {
   for (const project of projects) {
-    assert.ok(https(project.code));
+    assert.ok(project.id === 'milo' ? project.code === null : https(project.code));
     assert.ok(project.demo === null || https(project.demo));
     assert.ok(!project.download || https(project.download));
     assert.ok(!project.pullRequest || https(project.pullRequest));
     assert.ok(project.title && project.summary && project.stack.length >= 2);
-    assert.ok(['Websites', 'Dashboards', 'Automation', 'Games', 'Open source'].includes(project.category));
+    assert.ok(['Websites', 'Dashboards', 'Automation', 'Games', 'Assistive apps', 'Open source'].includes(project.category));
   }
   assert.deepEqual(links, {
     github: 'https://github.com/givi588',
@@ -31,6 +31,14 @@ test('project and contact destinations are HTTPS', () => {
 
 test('featured projects point to their verified deployments and have local screenshots', () => {
   for (const project of projects.filter(project => project.study)) {
+    if (project.id === 'milo') {
+      assert.equal(project.demo, null);
+      assert.equal(project.code, null);
+      assert.equal(project.download, undefined);
+      assert.equal(project.study.image, undefined);
+      assert.ok(project.study.challenge && project.study.contribution && project.study.result && project.study.features.length);
+      continue;
+    }
     if (project.id === 'pandora-the-forbidden-gift') {
       assert.equal(project.demo, null);
       assert.equal(project.download, 'https://github.com/givi588/pandora-the-forbidden-gift/releases/download/v1.0.1/Pandora-The-Forbidden-Gift-v1.0.1-Windows.zip');

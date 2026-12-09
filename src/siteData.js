@@ -93,6 +93,22 @@ export const projects = [
 
   },
   {
+    id: 'milo',
+    title: 'Milo',
+    category: 'Assistive apps',
+    label: 'Personal project · Assistive communication',
+    summary: 'A Georgian-language Flutter app I built for my sister to help her communicate everyday needs using visual cards. It is designed for children who do not use speech to communicate.',
+    stack: ['Flutter', 'Dart', 'ValueNotifier', 'shared_preferences', 'flutter_tts'],
+    demo: null,
+    code: null,
+    study: {
+      challenge: 'Make it easy to express a need, feeling, or request by selecting a visual symbol.',
+      contribution: 'I built reusable Flutter widgets, a shared Material 3 theme, an animated welcome screen, and navigation between eight communication boards. Selected cards build an editable sentence. ValueNotifier and ValueListenableBuilder update the board and sentence strip, and shared_preferences stores custom cards locally.',
+      result: 'The Flutter web app opened on an iPhone in a browser during a local test. Georgian speech did not play in that test. The text-to-speech integration requests a Georgian voice, so audible output depends on voice support.',
+      features: ['Georgian symbol cards', 'Editable sentence strip', 'Locally saved custom cards'],
+    },
+  },
+  {
     id: 'sales-inventory',
     title: 'Sales & Inventory Manager',
     category: 'Dashboards',

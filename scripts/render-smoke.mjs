@@ -19,6 +19,9 @@ try {
 
   assert.match(html, /Frontend developer/);
   assert.match(html, /Mira Flowers/);
+  assert.match(html, /id="case-study-milo"/);
+  assert.match(html, /Georgian speech did not play/);
+  assert.doesNotMatch(html, /Source code: Milo/);
   assert.match(html, /Pandora: The Forbidden Gift/);
   assert.match(html, /Download for Windows/);
   assert.match(html, /React Training Dashboard/);

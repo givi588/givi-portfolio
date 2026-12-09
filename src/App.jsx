@@ -5,7 +5,7 @@ const navigation = [
   ['top', 'Home'], ['work', 'Projects'], ['about', 'About'],
   ['skills', 'Skills'], ['contact', 'Contact'],
 ];
-const filters = ['All', 'Websites', 'Dashboards', 'Automation', 'Games', 'Open source'];
+const filters = ['All', 'Websites', 'Dashboards', 'Automation', 'Games', 'Assistive apps', 'Open source'];
 const featured = projects.filter(project => project.study);
 const asset = name => import.meta.env.BASE_URL + 'projects/' + name + (name.includes('.') ? '' : '.webp');
 
@@ -106,10 +106,11 @@ function Hero() {
 }
 
 function ProjectLinks({ project }) {
+  if (!project.demo && !project.download && !project.code && !project.pullRequest) return null;
   return <div className="project-links">
     {project.demo && <ExternalLink href={project.demo} label={'Live demo: ' + project.title}>Live demo</ExternalLink>}
     {project.download && <ExternalLink href={project.download} label={'Download Windows game: ' + project.title}>Download for Windows</ExternalLink>}
-    <ExternalLink href={project.code} label={'Source code: ' + project.title}>Source code</ExternalLink>
+    {project.code && <ExternalLink href={project.code} label={'Source code: ' + project.title}>Source code</ExternalLink>}
     {project.pullRequest && <ExternalLink href={project.pullRequest} label={'Merged pull request: ' + project.title}>Merged PR</ExternalLink>}
   </div>;
 }
@@ -118,7 +119,7 @@ function ProjectCard({ project }) {
   const flagship = project.id === 'mira-flowers';
   return (
     <article className={flagship ? 'project-card flagship' : 'project-card'}>
-      <img src={asset(project.study.image)} width="1120" height="760" alt={project.study.alt} loading="lazy" decoding="async" />
+      {project.study.image && <img src={asset(project.study.image)} width="1120" height="760" alt={project.study.alt} loading="lazy" decoding="async" />}
       <div className="project-copy">
         <p className="project-type">{flagship ? 'Flagship · Real storefront' : project.label}</p>
         <h3>{project.title}</h3>
@@ -211,6 +212,7 @@ function Skills() {
     <h2 id="skills-title">Skills &amp; tools</h2>
     <dl className="skill-grid">
       <div><dt>Frontend</dt><dd>HTML, CSS, JavaScript, TypeScript, React</dd></div>
+      <div><dt>Flutter apps</dt><dd>Dart, reusable widgets, navigation, reactive state with ValueNotifier, local preferences</dd></div>
       <div><dt>Automation</dt><dd>Python, CSV validation and reporting</dd></div>
       <div><dt>Development</dt><dd>Git, GitHub, Vite, GitHub Actions, automated tests</dd></div>
       <div><dt>3D game projects</dt><dd>Godot, GDScript, Blender, procedural 3D models</dd></div>
