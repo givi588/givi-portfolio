@@ -127,7 +127,7 @@ function ProjectCard({ project }) {
         <ul className="capabilities" aria-label="Capabilities">{project.study.features.map(feature => <li key={feature}>{feature}</li>)}</ul>
         <p className="stack">{project.stack.join(' · ')}</p>
         <ProjectLinks project={project} />
-        <a className="case-card-link" href={'#case-study-' + project.id}>Read the case study<span className="sr-only">{': ' + project.title}</span></a>
+        <a className="case-card-link" href={'#case-study-' + project.id}>{project.id === 'milo' ? 'View case study' : 'Read the case study'}<span className="sr-only">{': ' + project.title}</span></a>
       </div>
     </article>
   );
@@ -183,6 +183,16 @@ function Work() {
                 <div><dt>What I built</dt><dd>{project.study.contribution}</dd></div>
                 <div><dt>Result</dt><dd>{project.study.result}</dd></div>
               </dl>
+              {project.study.flow && <figure className="study-flow">
+                <figcaption>From a visual card to speech</figcaption>
+                <ol>{project.study.flow.map(step => <li key={step}>{step}</li>)}</ol>
+              </figure>}
+              {project.study.sections && <div className="study-sections">
+                {project.study.sections.map(({ title, text }) => <section key={title}>
+                  <h4>{title}</h4>
+                  <p>{text}</p>
+                </section>)}
+              </div>}
               {project.id === 'mira-flowers' && <ExternalLink href={project.code + '/blob/main/docs/CASE_STUDY.md'} className="case-link">Read the technical breakdown</ExternalLink>}
             </div>
           </details>)}

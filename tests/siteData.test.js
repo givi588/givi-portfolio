@@ -9,7 +9,7 @@ test('the catalog retains twelve unique projects and five case studies', () => {
   assert.equal(projects.length, 12);
   assert.equal(new Set(projects.map(project => project.id)).size, projects.length);
   assert.deepEqual(projects.filter(project => project.study).map(project => project.id),
-    ['mira-flowers', 'pandora-the-forbidden-gift', 'invoice-quote-studio', 'category-dashboard', 'milo']);
+    ['mira-flowers', 'milo', 'pandora-the-forbidden-gift', 'invoice-quote-studio', 'category-dashboard']);
 });
 
 test('project and contact destinations are HTTPS', () => {
@@ -36,6 +36,10 @@ test('featured projects point to their verified deployments and have local scree
       assert.equal(project.code, null);
       assert.equal(project.download, undefined);
       assert.equal(project.study.image, undefined);
+      assert.deepEqual(project.study.sections.map(section => section.title), [
+        'Accessibility and interaction', 'Technical architecture', 'Georgian speech on Android', 'Testing and next steps',
+      ]);
+      assert.ok(project.study.sections.every(section => section.text.length > 0));
       assert.ok(project.study.challenge && project.study.contribution && project.study.result && project.study.features.length);
       continue;
     }
