@@ -24,6 +24,41 @@ export const projects = [
 
   },
   {
+    id: 'milo',
+    title: 'Milo',
+    category: 'Assistive apps',
+    label: 'Personal project · Android AAC',
+    summary: 'A Flutter communication app I built for my sister. Visual cards and a sentence strip help users express everyday needs without relying on speech.',
+    stack: ['Flutter', 'Dart', 'Android', 'Material 3'],
+    demo: null,
+    code: null,
+    study: {
+      challenge: 'Make it easy to express a need, feeling, or request by selecting a visual symbol.',
+      contribution: 'I built reusable Flutter widgets, an animated welcome screen, and eight Georgian communication boards. Users can create cards, combine them in an editable sentence strip, and save custom vocabulary on the device.',
+      result: 'The app ran on an Android emulator and was tried on a Samsung Android tablet. An earlier iPhone test used Flutter Web in the browser, not a native iOS build; Georgian speech did not play in that test.',
+      features: ['Visual communication boards', 'Editable sentence strip', 'On-device custom cards'],
+      flow: ['Select visual cards', 'Update the Flutter board state', 'Review the editable sentence', 'Request speech on the device'],
+      sections: [
+        {
+          title: 'Accessibility and interaction',
+          text: 'The board gives users a visual way to start a request without typing. The selected cards stay visible in the sentence strip, where the user can review or change the message before playing it. This is a personal accessibility project, not a clinical product.',
+        },
+        {
+          title: 'Technical architecture',
+          text: 'Reusable Flutter widgets render the boards. ValueNotifier and ValueListenableBuilder keep the board and sentence strip in sync; shared_preferences stores custom cards locally. Speech is a separate output path, so the visual board does not depend on a working voice.',
+        },
+        {
+          title: 'Georgian speech on Android',
+          text: 'Georgian voice support is the hardest part of the project: opening the board and generating speech are separate checks. A local Android voice such as RHVoice with Natia must be installed separately; Milo does not ship or develop that engine. To validate offline speech, test a newly created Georgian card with networking disabled rather than replaying existing audio.',
+        },
+        {
+          title: 'Testing and next steps',
+          text: 'The reviewed Flutter snapshot passed a widget test covering navigation from the welcome screen to the board and built for the web. The Android debug build ran on an emulator; the tablet trial was separate. The next verification is a repeatable, fresh-word offline audio test on the exact tablet build.',
+        },
+      ],
+    },
+  },
+  {
     id: 'pandora-the-forbidden-gift',
     study: {
       image: 'pandora-temple.png',
@@ -91,22 +126,6 @@ export const projects = [
     demo: 'https://givi588.github.io/category-dashboard/',
     code: 'https://github.com/givi588/category-dashboard',
 
-  },
-  {
-    id: 'milo',
-    title: 'Milo',
-    category: 'Assistive apps',
-    label: 'Personal project · Assistive communication',
-    summary: 'A Georgian-language Flutter app I built for my sister to help her communicate everyday needs using visual cards. It is designed for children who do not use speech to communicate.',
-    stack: ['Flutter', 'Dart', 'ValueNotifier', 'shared_preferences', 'flutter_tts'],
-    demo: null,
-    code: null,
-    study: {
-      challenge: 'Make it easy to express a need, feeling, or request by selecting a visual symbol.',
-      contribution: 'I built reusable Flutter widgets, a shared Material 3 theme, an animated welcome screen, and navigation between eight communication boards. Selected cards build an editable sentence. ValueNotifier and ValueListenableBuilder update the board and sentence strip, and shared_preferences stores custom cards locally.',
-      result: 'The Flutter web app opened on an iPhone in a browser during a local test. Georgian speech did not play in that test. The text-to-speech integration requests a Georgian voice, so audible output depends on voice support.',
-      features: ['Georgian symbol cards', 'Editable sentence strip', 'Locally saved custom cards'],
-    },
   },
   {
     id: 'sales-inventory',
